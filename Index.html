@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Feliz Cumpleaños Papá | Celebración Especial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #000000;
+            font-family: 'Poppins', 'Segoe UI', 'Roboto', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .card {
+            max-width: 850px;
+            width: 100%;
+            background: rgba(8, 12, 25, 0.55);
+            backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            padding: 2.2rem 2rem 2.8rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 255, 255, 0.15);
+            transition: transform 0.3s ease;
+            text-align: center;
+            border: 1px solid rgba(0, 180, 255, 0.3);
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        .titulo-principal {
+            font-size: 3.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #FFE6B0;
+            text-shadow: 0 0 8px #00a6ff, 0 0 20px #0044ff, 0 4px 12px rgba(0, 0, 0, 0.6);
+            margin-bottom: 0.75rem;
+            word-break: keep-all;
+            background: linear-gradient(135deg, #FFE6A3, #FFCC80);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 6px rgba(0, 100, 255, 0.5));
+        }
+
+        @supports not (background-clip: text) {
+            .titulo-principal {
+                color: #FFDF9C;
+                text-shadow: 0 0 10px #0088ff;
+            }
+        }
+
+        .mensaje-inicial {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #F0F9FF;
+            background: rgba(0, 0, 0, 0.4);
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            margin: 1rem 0 1.8rem 0;
+            line-height: 1.4;
+            border-left: 4px solid #2ad4ff;
+            border-right: 4px solid #2ad4ff;
+            letter-spacing: 0.3px;
+        }
+
+        .imagen-wrapper {
+            margin: 2rem 0 1.8rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .marco-imagen {
+            max-width: 100%;
+            width: 100%;
+            background: rgba(0, 20, 40, 0.5);
+            border-radius: 32px;
+            padding: 12px;
+            border: 2px solid rgba(0, 180, 255, 0.6);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .imagen-celebra {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 24px;
+            display: block;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .imagen-celebra:hover {
+            transform: scale(1.01);
+        }
+
+        .mensaje-corto {
+            margin-top: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(120deg, #D4F1FF, #A0E7FF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(0, 230, 255, 0.5);
+            text-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .deco {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: #b3e4ff;
+            border-top: 1px dashed rgba(0, 200, 255, 0.4);
+            padding-top: 1.5rem;
+            display: inline-block;
+            width: auto;
+        }
+
+        @media (max-width: 650px) {
+            .card {
+                padding: 1.5rem;
+            }
+            .titulo-principal {
+                font-size: 2.4rem;
+                letter-spacing: 1px;
+            }
+            .mensaje-inicial {
+                font-size: 1.1rem;
+                padding: 0.5rem 1rem;
+            }
+            .mensaje-corto {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            .mensaje-inicial {
+                font-size: 1rem;
+            }
+        }
+
+        .custom-image-area {
+            margin: 15px auto 5px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cambiar-img {
+            background: rgba(0, 30, 60, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #0af;
+            color: #eef5ff;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-cambiar-img:hover {
+            background: #0af;
+            color: #000;
+            box-shadow: 0 0 12px #0af;
+            border-color: white;
+        }
+
+        .file-input-label {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 40px;
+            padding: 8px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #4cbbff;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: white;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        small {
+            font-size: 0.7rem;
+            display: block;
+            margin-top: 6px;
+            color: #bbe1ff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="titulo-principal">
+        🎂 FELIZ CUMPLEAÑOS PAPÁ SANDRO 🎉
+    </div>
+
+    <div class="mensaje-inicial">
+        ✨Gracias por ser mi guía, mi fuerza y mi mejor ejemplo✨<br>
+        Que este nuevo año de vida esté lleno de salud, sonrisas y mucha alegría
+        Te admiro profundamente, hoy y siempre💙
+    </div>
+
+    <div class="imagen-wrapper">
+        <div class="marco-imagen">
+            <img id="fotoCelebracion" class="imagen-celebra" 
+                 src="papá.jpg" 
+                 alt="Foto de celebración para papá">
+        </div>
+    </div>
+
+    <div class="mensaje-corto">
+        🌟 ¡Te quiero con todo mi corazón! 🌟
+    </div>
+
+    <div class="deco">
+        🥳 • El mejor papá del mundo • 🥳
+    </div>
+</div>
+
+<canvas id="bgCanvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; display: block;"></canvas>
+<div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle at 30% 40%, rgba(0,0,0,0.4), rgba(0,0,0,0.7)); pointer-events: none;"></div>
+
+<script>
+    (function() {
+        const canvas = document.getElementById('bgCanvas');
+        let ctx = canvas.getContext('2d');
+        let width, height;
+        let time = 0;
+        let animationId = null;
+        
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        
+        function drawBackground() {
+            if (!ctx) return;
+            const t = time * 0.002;
+            
+            ctx.fillStyle = '#01030f';
+            ctx.fillRect(0, 0, width, height);
+            
+            const centerX1 = width * (0.5 + 0.25 * Math.sin(t * 0.23));
+            const centerY1 = height * (0.4 + 0.2 * Math.cos(t * 0.17));
+            const rad1 = Math.min(width, height) * 0.6;
+            const grad1 = ctx.createRadialGradient(centerX1, centerY1, rad1 * 0.1, centerX1, centerY1, rad1);
+            grad1.addColorStop(0, 'rgba(0, 80, 200, 0.45)');
+            grad1.addColorStop(0.5, 'rgba(0, 40, 140, 0.3)');
+            grad1.addColorStop(1, 'rgba(0, 0, 20, 0.0)');
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.fillStyle = grad1;
+            ctx.fillRect(0, 0, width, height);
+            
+            const centerX2 = width * (0.3 + 0.2 * Math.sin(t * 0.41));
+            const centerY2 = height * (0.7 + 0.15 * Math.cos(t * 0.38));
+            const rad2 = Math.min(width, height) * 0.55;
+            const grad2 = ctx.createRadialGradient(centerX2, centerY2, rad2 * 0.05, centerX2, centerY2, rad2);
+            grad2.addColorStop(0, 'rgba(0, 140, 255, 0.4)');
+            grad2.addColorStop(0.6, 'rgba(0, 70, 180, 0.2)');
+            grad2.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = grad2;
+            ctx.fillRect(0, 0, width, height);
+            
+            const centerX3 = width * (0.7 + 0.18 * Math.sin(t * 0.19));
+            const centerY3 = height * (0.2 + 0.2 * Math.cos(t * 0.25));
+            const rad3 = Math.min(width, height) * 0.65;
+            const grad3 = ctx.createRadialGradient(centerX3, centerY3, rad3 * 0.1, centerX3, centerY3, rad3);
+            grad3.addColorStop(0, 'rgba(0, 40, 100, 0.5)');
+            grad3.addColorStop(0.7, 'rgba(0, 10, 40, 0.25)');
+            grad3.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = grad3;
+            ctx.fillRect(0, 0, width, height);
+            
+            ctx.globalCompositeOperation = 'screen';
+            for (let i = 0; i < 120; i++) {
+                const seed = i * 131.33;
+                const xOff = Math.sin(t * 0.1 + seed) * 12;
+                const yOff = Math.cos(t * 0.13 + seed * 0.7) * 8;
+                const px = ( (seed * 97.3) % width + xOff ) % width;
+                const py = ( (seed * 53.7) % height + yOff ) % height;
+                const size = 1.5 + Math.sin(seed + t) * 0.8;
+                const alpha = 0.2 + 0.2 * Math.sin(t * 0.5 + seed);
+                ctx.fillStyle = `rgba(100, 180, 255, ${alpha * 0.6})`;
+                ctx.beginPath();
+                ctx.arc(px, py, size * 0.7, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            
+            ctx.globalCompositeOperation = 'lighter';
+            for (let i = 0; i < 35; i++) {
+                const angle = t * 0.4 + i;
+                const rad = Math.min(width, height) * 0.25;
+                const cx = width * 0.5 + Math.sin(angle) * rad * 0.5;
+                const cy = height * 0.5 + Math.cos(angle * 1.3) * rad * 0.35;
+                const gradFlash = ctx.createRadialGradient(cx, cy, 2, cx, cy, 18);
+                gradFlash.addColorStop(0, 'rgba(70, 180, 255, 0.35)');
+                gradFlash.addColorStop(1, 'rgba(0, 0, 80, 0)');
+                ctx.fillStyle = gradFlash;
+                ctx.fillRect(0, 0, width, height);
+            }
+            
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
+            ctx.fillRect(0, 0, width, height);
+        }
+        
+        function animateBackground() {
+            if (!canvas || !ctx) return;
+            time += 16;
+            drawBackground();
+            animationId = requestAnimationFrame(animateBackground);
+        }
+        
+        function initBackground() {
+            resizeCanvas();
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                drawBackground();
+            });
+            animateBackground();
+        }
+        
+        initBackground();
+    })();
+    
+    const imgElement = document.getElementById('fotoCelebracion');
+    const uploadInput = document.getElementById('uploadImagen');
+    const restoreBtn = document.getElementById('btnRestaurarImg');
+    
+    const DEFAULT_FESTIVE = 'papá.jpg';
+    imgElement.src = DEFAULT_FESTIVE;
+    
+    restoreBtn.addEventListener('click', () => {
+        imgElement.src = DEFAULT_FESTIVE;
+        if (uploadInput) uploadInput.value = '';
+    });
+    
+    uploadInput.addEventListener('change', (event) => {
+        const file = event.target.files[0];
+        if (file && (file.type.startsWith('image/'))) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imgElement.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        } else if (file) {
+            alert("Por favor selecciona un archivo de imagen válido (jpg, png, webp)");
+            uploadInput.value = '';
+        }
+    });
+    
+    imgElement.onerror = function() {
+        if (imgElement.src !== DEFAULT_FESTIVE) {
+            if (!imgElement.src.includes('placekitten')) {
+                imgElement.src = 'papá.jpg';
+            }
+        } else {
+            imgElement.src = 'papá.jpg';
+        }
+    };
+</script>
+
+</body>
+</html>
